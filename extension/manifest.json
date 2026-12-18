@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "NetPen 站点分流",
+  "version": "1.1.3",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0TN8l5GHczoVLgN9MHMM64o+bQNOUzne1iVg0fNsRPeM8IU5xRyog3/LlrKhzVHleNcSxSwORsqa5pPxYLAvdTqhBtUctE/QORsmbXkh97NkEBDmOMWpI8osirzSHD/0SEKoJrRIQAQ1ZrKmjqWne2t4VBhFOOraTslsjun7BPb7OMc6skICbjmfspFtEZFqwDRdHLxR3kSrlEIG+BLJ24ciIceofVJ/U5KOIHKf0nNE5Wcu0ry2q3gAwItMTH2Wtf3YnhL6OUJNE7wNXIc+2lXV5CHHSo9LMcPCXYXsywWtK/Ogfdsexki5kVT7Pn9GkeP4HKte/HfWmvApVDn5yQIDAQAB",
+  "description": "为当前网站设置代理或直连，按顺序管理域名规则，查看浏览器的代理控制状态。",
+  "icons": {
+    "16": "netpen-16.png",
+    "32": "netpen-32.png",
+    "48": "netpen-48.png",
+    "128": "netpen-128.png"
+  },
+  "permissions": ["proxy", "storage", "tabs", "nativeMessaging"],
+  "storage": {
+    "managed_schema": "schema.json"
+  },
+  "action": {
+    "default_icon": {
+      "16": "netpen-16.png",
+      "32": "netpen-32.png"
+    },
+    "default_title": "NetPen 站点分流",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,0 +1,35 @@
+relay_tests.cpp
+PASS Local-only test control pipe created
+PASS Control endpoint is exclusive
+PASS Private control endpoint is reusable with regular desktop requests
+[rules] 已加载 1 条进程规则、0 条域名规则（.\NetPen-check-中文-32068\规则 🚀.txt）：
+  1) app.exe -> block
+[policy] 域名策略已启用：默认=deny，ask 超时=10 秒，域名规则=0 条
+PASS Valid reload installs both candidate tables
+[rules] 第 2 行：@ask-timeout 需要 1–60 秒
+PASS Malformed reload leaves last known good rules active
+[rules] 已加载 1 条进程规则、0 条域名规则（.\NetPen-check-中文-32068\规则 🚀.txt）：
+  1) other.exe -> direct
+PASS Unavailable driver cannot report success or discard old policy
+[rules] 已加载 1 条进程规则、0 条域名规则（.\NetPen-check-中文-32068\规则 🚀.txt）：
+  1) other.exe -> direct
+PASS Replacing a valid policy invalidates earlier decisions
+PASS Statistics round-trip in a Unicode folder
+PASS Unicode audit file rotates in order and retains the configured history
+PASS No stray files after reload and log checks
+PASS Single byte and response after half close
+PASS Exactly one buffer, exact statistics including initial data
+PASS Trailing byte after a full buffer
+PASS 4 MiB duplex, slow reader, byte-for-byte equality and EOF
+PASS 64 sessions across 8 threads, accounting and independent cleanup
+PASS 32 early resets complete without waiting for the other peer
+PASS All reset sessions removed from active count
+PASS Shutdown cancels a pending read, drains completions and joins workers
+PASS No new sessions accepted after shutdown
+PASS Ask pipe sends exact request and accepts explicit ALLOW
+PASS Ask pipe returns explicit DENY
+PASS Ask pipe rejects malformed replies
+PASS Ask pipe ignores a server with the wrong executable path
+PASS Missing desktop confirmation endpoint fails closed without waiting for timeout
+PASS Stopping the service wakes an in-flight ask promptly
+SUMMARY: 25 passed, 0 failed, 25 total

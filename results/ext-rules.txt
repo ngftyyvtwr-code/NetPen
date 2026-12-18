@@ -1,0 +1,90 @@
+TAP version 13
+# Subtest: port, path, query, fragment, wildcard and DNS trailing dot
+ok 1 - port, path, query, fragment, wildcard and DNS trailing dot
+  ---
+  duration_ms: 13.7229
+  type: 'test'
+  ...
+# Subtest: IDN / IP literals and local names
+ok 2 - IDN / IP literals and local names
+  ---
+  duration_ms: 6.1361
+  type: 'test'
+  ...
+# Subtest: invalid host and URL rejection
+ok 3 - invalid host and URL rejection
+  ---
+  duration_ms: 0.2405
+  type: 'test'
+  ...
+# Subtest: first visible match, fallback, priority and duplicates
+ok 4 - first visible match, fallback, priority and duplicates
+  ---
+  duration_ms: 2.9428
+  type: 'test'
+  ...
+# Subtest: proxy normalization, boundaries, directives and invalid inputs
+ok 5 - proxy normalization, boundaries, directives and invalid inputs
+  ---
+  duration_ms: 0.531
+  type: 'test'
+  ...
+# Subtest: safe fresh-install defaults never assume an accelerator port
+ok 6 - safe fresh-install defaults never assume an accelerator port
+  ---
+  duration_ms: 0.154
+  type: 'test'
+  ...
+# Subtest: builtin site rules are complete, normalized, ordered and copied
+ok 7 - builtin site rules are complete, normalized, ordered and copied
+  ---
+  duration_ms: 0.7337
+  type: 'test'
+  ...
+# Subtest: isolated service worker, delayed API and rapid disable
+ok 8 - isolated service worker, delayed API and rapid disable
+  ---
+  duration_ms: 68.7796
+  type: 'test'
+  ...
+# Subtest: first install persists builtin rules, stays disabled, then applies once configured
+ok 9 - first install persists builtin rules, stays disabled, then applies once configured
+  ---
+  duration_ms: 4.1887
+  type: 'test'
+  ...
+# Subtest: managed proxyString from desktop overrides local and falls back when invalid
+ok 10 - managed proxyString from desktop overrides local and falls back when invalid
+  ---
+  duration_ms: 3.0474
+  type: 'test'
+  ...
+# Subtest: native bridge syncs local NetPen upstream and auto-enables only on first run
+ok 11 - native bridge syncs local NetPen upstream and auto-enables only on first run
+  ---
+  duration_ms: 2.9243
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 110.6654
+NetPen 无法读取本地软件状态 TypeError: chrome.storage.local.set is not a function
+    at refreshBridge (evalmachine.<anonymous>:58:30)
+NetPen 无法应用当前配置 Error: 代理地址无效
+    at Object.buildPac (evalmachine.<anonymous>:144:23)
+    at evalmachine.<anonymous>:93:17
+    at async TestContext.<anonymous> (.\ext-tests\rules.cjs:224:3)
+    at async Test.run (node:internal/test_runner/test:1054:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+NetPen 无法应用当前配置 Error: 代理地址无效
+    at Object.buildPac (evalmachine.<anonymous>:144:23)
+    at evalmachine.<anonymous>:93:17
+    at async TestContext.<anonymous> (.\ext-tests\rules.cjs:284:3)
+    at async Test.run (node:internal/test_runner/test:1054:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)

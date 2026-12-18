@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "proxyString": {
+      "type": "string",
+      "title": "NetPen 上游代理",
+      "description": "由 NetPen 桌面端写入的本机加速器 SOCKS5 地址，例如 SOCKS5 127.0.0.1:7902"
+    }
+  }
+}

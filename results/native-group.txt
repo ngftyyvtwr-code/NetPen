@@ -1,0 +1,29 @@
+group_tests.cpp
+PASS Interleaved policies and comments
+PASS Quoted process with spaces, tabs, mixed case
+PASS Display basename but retain full path
+PASS Invalid and direct lines do not leak into either group
+PASS BOM and LF inputs
+PASS Last line without trailing newline
+PASS Both empty states
+PASS Thousand-line projection preserves duplicate occurrences
+PASS Native rule panel creation
+PASS Move exactly one duplicate to blocked without rewriting other lines
+PASS Counters reflect movement
+PASS Undo a grouped edit restores source verbatim
+PASS Switch full-path rule to direct
+PASS Remove only chosen line including its newline
+PASS Locate the precise quoted row in raw view
+PASS Switch modes without mutating text
+PASS Dragging a row changes only the matching rule and preserves whitespace
+PASS Policy count survives a real list rebuild without adding application rows
+PASS Group move leaves comments and policies intact
+PASS Invalid directives in a freshly loaded file are detected before editing
+PASS A process whose name starts with @ cannot rewrite a directive
+PASS Policy count resets on reload
+PASS Independent scrolling
+PASS Correct category drop target across window sizes
+PASS Correct category drop target across window sizes
+PASS Correct category drop target across window sizes
+PASS No stale entries after clearing the editor
+SUMMARY: 27 group checks passed

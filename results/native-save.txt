@@ -1,0 +1,26 @@
+save_tests.cpp
+PASS No false activation with a disconnected pipe
+PASS UTF-8 non-BMP round trip, LF normalization and exact order
+PASS Invalid rule cannot overwrite a valid file
+PASS Atomic replacement and local mock reload success
+PASS Replacement retained, reload failure distinguished from save failure
+PASS A stalled relay read times out before the server closes
+PASS Read multi-block response from test pipe
+PASS Empty relay response is not success
+PASS Legacy unquoted service address
+PASS Address quoted by web UI is recognized in desktop UI
+PASS Quoted Windows argument round trip
+PASS Address and optional account validation
+PASS IPv6 address is unwrapped before resolution
+PASS Check bracketed host and reject invalid addresses
+PASS Reject embedded NUL and oversized credentials
+PASS Reject malformed rules and invalid UTF-8
+PASS Accept policy directives in rules file
+PASS Reject malformed policy directives
+PASS Policy directives stay out of grouped rows
+PASS Long executable name with closing brace and 64-bit counter
+PASS SHA-256 revisions distinguish absent and empty files
+PASS Stale create cannot replace another editor's file
+PASS Concurrent writer cannot bypass the shared file lock
+PASS Only the first commit with a given revision wins
+PASS No extra files in test directory

@@ -1,0 +1,72 @@
+NetPen 控制台已启动（离线模式）: http://127.0.0.1:<port>/
+规则文件: .\web-api-tests\NetPen Web 测试 n0q83jlc\rules.txt
+数据目录: .\web-api-tests\NetPen Web 测试 n0q83jlc
+PASS Offline status, disconnected pipe and isolated paths
+PASS Embedded console contains the rule editor and log viewer
+PASS Index route returns the same page
+PASS Disconnected statistics are not reported as live
+PASS Missing rules file is reported, without creating one
+PASS Missing log is empty
+PASS Create rules without claiming activation
+PASS Replace rules without claiming activation
+PASS UTF-8 rules retain order, quoting and line endings
+PASS Preserve saved rules on no active rules
+PASS Preserve saved rules on unknown action
+PASS Preserve saved rules on port zero
+PASS Preserve saved rules on port overflow
+PASS Preserve saved rules on unclosed quote
+PASS Preserve saved rules on missing separation
+PASS Preserve saved rules on empty quoted name
+PASS Preserve saved rules on port suffix
+PASS No temporary rule files remain
+PASS Exact log tail with one line
+PASS Exact log tail with CRLF
+PASS Exact log tail with open last line
+PASS Exact log tail with default 200 lines
+PASS Offline guard rejects reload
+PASS Offline guard rejects service/start
+PASS Offline guard rejects service/stop
+PASS Offline guard rejects service/install
+PASS Offline guard rejects service/uninstall
+PASS Offline rules remain unchanged after rejected actions
+PASS Shared syntax: all directives
+PASS Shared syntax: quoted Chinese paths
+PASS Shared syntax: quoted @ process
+PASS Shared syntax: literal @ name
+PASS Shared syntax: mixed directives
+PASS Shared syntax: template claude
+PASS Shared syntax: numeric boundaries
+PASS Shared syntax: max label
+PASS Shared syntax: no process
+PASS Shared syntax: incorrect proxy suffix
+PASS Shared syntax: signed proxy
+PASS Shared syntax: quoted numeric port
+PASS Shared syntax: missing separator
+PASS Shared syntax: empty quoted app
+PASS Shared syntax: embedded quote
+PASS Shared syntax: quoted action
+PASS Shared syntax: invalid timeout suffix
+PASS Shared syntax: negative timeout
+PASS Shared syntax: zero timeout
+PASS Shared syntax: overflow timeout
+PASS Shared syntax: unknown directive
+PASS Shared syntax: bad template target
+PASS Shared syntax: bad domain target
+PASS Shared syntax: unknown template
+PASS Shared syntax: trailing extra tokens
+PASS Shared syntax: invalid template syntax
+PASS Shared syntax: domain repeated dot
+PASS Shared syntax: domain repeated final dot
+PASS Shared syntax: misplaced wildcard
+PASS Shared syntax: invalid wildcard
+PASS Shared syntax: wildcard with dot
+PASS Shared syntax: long label
+PASS Shared syntax: overlong pattern
+PASS Shared syntax: bad domain action
+PASS Shared syntax: long unknown directive
+PASS Revision is SHA-256 of exact file bytes
+PASS Two concurrent writes with the same revision have one winner
+PASS Other window receives explicit conflict feedback
+PASS Stale create preserves existing rules
+PASS No edit lock or staging file after conflict
+SUMMARY: 68 passed. Test process and temporary directory cleaned up.

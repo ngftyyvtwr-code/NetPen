@@ -1,0 +1,47 @@
+Checking native-desktop
+  SUMMARY: 32 passed, 0 failed, 32 total
+Checking native-save
+  PASS No extra files in test directory
+Checking native-group
+  SUMMARY: 27 group checks passed
+Checking native-accel
+  SUMMARY: 27 passed, 0 failed, 27 total
+Checking native-autostart
+  SUMMARY: 6 passed, 0 failed, 6 total
+Checking native-ask
+  SUMMARY: 10 passed, 0 failed, 10 total
+Checking native-relay
+  SUMMARY: 25 passed, 0 failed, 25 total
+Checking loopback-02
+  SUMMARY: 25 passed, 0 failed, 25 total
+Checking relay-policy
+  SELFTEST 36 total, 0 failed
+Checking relay-rules
+  SUMMARY: 40 offline rule file checks passed
+Checking cli-options
+  SUMMARY: 98 offline command-line checks passed
+Checking native-window-96
+  PASS Clean shutdown
+Checking native-window-120
+  PASS Clean shutdown
+Checking native-window-144
+  PASS Clean shutdown
+Checking native-window-192
+  PASS Clean shutdown
+Checking web-api
+  SUMMARY: 68 passed. Test process and temporary directory cleaned up.
+Checking launcher-paths
+  18 path cases passed. No executable, registry, service, or driver actions.
+Checking installer-input
+  PASS 61 install preflight checks, no service operations
+Checking ext-rules
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+Checking web-mock
+  PASS 页面无脚本错误，未调用真实接口
+Checking web-browser
+  PASS Edge + compiled offline console: initial load, log, disabled reload, invalid input, save, file content, reopen
+Checking ext-popup
+  PASS popup via mock browser API
+Checking ext-profile
+  PASS disabled and restored browser control while keeping stored rules
+Completed all 23 selected steps. See results/summary.json.

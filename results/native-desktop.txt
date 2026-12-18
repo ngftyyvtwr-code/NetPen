@@ -1,0 +1,34 @@
+desktop_tests.cpp
+PASS  First-match order: path direct before generic proxy
+PASS  Remove initial BOM; retain headings, spaces, blank and repeated lines
+PASS  Normalization is idempotent
+PASS  No synthetic rules or sections in an empty editor
+PASS  Updating a generic name retains both same-name full paths
+PASS  Update the requested name case-insensitively and retain unrelated rules
+PASS  Quote process names with spaces
+PASS  Removing a generic name retains both same-name full paths
+PASS  Remove case-insensitive match only
+PASS  Accept BOM, UTF-8 path, comments and action case variants
+PASS  Accept inclusive port bounds
+PASS  Reject zero port
+PASS  Reject port overflow
+PASS  Reject partial port number
+PASS  Reject missing port
+PASS  Reject extra argument
+PASS  Reject unclosed quotes
+PASS  Reject empty process name
+PASS  Reject zero active rules, as required by relay
+PASS  Report first invalid physical line
+PASS  Empty log
+PASS  Short log below limit
+PASS  Last two lines ending in LF
+PASS  Last two lines without final newline
+PASS  Single UTF-8 line without final newline
+PASS  Last two lines ending in CRLF
+PASS  Empty interior lines count
+PASS  200-line UI limit on open ended log
+PASS  Previous line crosses 8 KiB boundary
+PASS  Byte display unit KB
+PASS  Byte display unit MB
+PASS  Byte display unit GB
+SUMMARY: 32 passed, 0 failed, 32 total

@@ -1,0 +1,5 @@
+OK app package first, source build, nested scripts, root build, missing executable
+OK ui package first, source build, nested scripts, root build, missing executable
+OK install-service syntax, package, source build, explicit directory, missing executable
+OK install-tray-autostart syntax, package, source build, explicit directory, missing executable
+18 path cases passed. No executable, registry, service, or driver actions.

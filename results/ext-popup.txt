@@ -1,0 +1,8 @@
+Popup 400 x 532
+Popup 400 x 580
+Popup 400 x 452
+Popup 400 x 533
+Popup 400 x 550
+Popup 400 x 568
+Popup 400 x 568
+PASS popup via mock browser API

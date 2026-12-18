@@ -1,0 +1,8 @@
+autostart_tests.cpp
+PASS  Default command quotes exe and adds --no-prompt --minimized
+PASS  Custom data dir is preserved with quoting
+PASS  Paths with spaces stay inside quotes
+PASS  Trailing slash of custom data directory survives round trip
+PASS  Missing or inaccessible extension preference is off
+PASS  Only an explicit saved opt-in enables registration
+SUMMARY: 6 passed, 0 failed, 6 total

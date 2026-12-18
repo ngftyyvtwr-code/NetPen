@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>NetPen 站点分流</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="via" viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.5"/><path d="M8 17h7a3 3 0 1 0 0-6H8a3 3 0 1 1 0-6h13m-3-3 3 3-3 3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><path d="M8 12h13m-5-5 5 5-5 5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="top" viewBox="0 0 24 24"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></symbol>
+    <symbol id="remove" viewBox="0 0 24 24"><path d="M4 6h16m-11 0V3h6v3M6 7l1 14h10l1-14m-8 4v5m4-5v5"/></symbol>
+  </svg>
+  <fieldset id="panel" disabled>
+    <header class="row">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" stroke="none" fill="#4f50d8"/>
+          <path stroke="white" stroke-width="3" d="M8 23V9l16 14V9"/>
+          <circle cx="24" cy="9" r="3.2" fill="#6ff0ce" stroke="none"/>
+        </svg>
+        <b>NetPen</b><span>站点分流</span>
+      </div>
+      <label class="toggle"><span id="status" role="status">读取中</span>
+        <input type="checkbox" id="enabled" role="switch" aria-label="启用站点分流">
+        <span class="slider"></span>
+      </label>
+    </header>
+    <section class="card current">
+      <div class="row">
+        <div class="site"><svg><use href="#globe"/></svg><strong id="curHost">正在读取当前网站</strong></div>
+        <span class="badge" id="route" hidden></span>
+      </div>
+      <div id="curHint" class="hint" role="status"></div>
+      <div class="actions">
+        <button id="btnProxy"><svg><use href="#via"/></svg>设为代理</button>
+        <button id="btnDirect"><svg><use href="#arrow"/></svg>设为直连</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>站点规则<span id="count">0</span></h2>
+        <small>从上到下匹配，包含子域名</small>
+      </div>
+      <form id="addRule" class="form">
+        <input id="newDomain" type="text" aria-label="网站域名或网址" placeholder="域名或网址" autocomplete="off" spellcheck="false">
+        <select id="newAction" aria-label="新规则策略">
+          <option value="proxy">代理</option>
+          <option value="direct">直连</option>
+        </select>
+        <button id="btnAdd" class="primary"><svg><use href="#plus"/></svg>添加</button>
+      </form>
+      <div id="domainError" class="error" role="alert"></div>
+      <div id="rules"></div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2><label for="defaultAction">未匹配的网站</label></h2>
+        <select id="defaultAction">
+          <option value="direct">默认直连</option>
+          <option value="proxy">默认代理</option>
+        </select>
+      </div>
+      <div id="managedNote" class="hint" hidden></div>
+      <form id="updateProxy" class="form">
+        <label for="proxyString">代理服务器</label>
+        <input id="proxyString" type="text" placeholder="例如 SOCKS5 127.0.0.1:7902" autocomplete="off" spellcheck="false">
+        <button id="apply" type="submit">应用</button>
+      </form>
+      <div id="proxyError" class="error" role="alert"></div>
+    </section>
+    <div id="notice" class="error" role="alert"></div>
+  </fieldset>
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+{
+  "completed": true,
+  "release": true,
+  "browser": true,
+  "loopback_runs": 2,
+  "files": {
+    "NetPenApp.exe": "a58700a53d844913e02822e6a6b02c96adee9cac36ded6f7a9a7357ec3be826b",
+    "NetPenUI.exe": "0cb7fe981c4744b4cb73ae268aa550823a99743c3295f10e247d93da0d5dbfda",
+    "NetPenRelay.exe": "98d0c0ceffa0787315f46ec25fc926d2c58ec70af184a5d72e54447024e97286",
+    "WinDivert.dll": "c1e060ee19444a259b2162f8af0f3fe8c4428a1c6f694dce20de194ac8d7d9a2"
+  },
+  "checks": [
+    {
+      "id": "native-desktop",
+      "exit": 0,
+      "pass_lines": 32,
+      "seconds": 16.84
+    },
+    {
+      "id": "native-save",
+      "exit": 0,
+      "pass_lines": 25,
+      "seconds": 13.87
+    },
+    {
+      "id": "native-group",
+      "exit": 0,
+      "pass_lines": 27,
+      "seconds": 21.58
+    },
+    {
+      "id": "native-accel",
+      "exit": 0,
+      "pass_lines": 27,
+      "seconds": 12.62
+    },
+    {
+      "id": "native-autostart",
+      "exit": 0,
+      "pass_lines": 6,
+      "seconds": 16.53
+    },
+    {
+      "id": "native-ask",
+      "exit": 0,
+      "pass_lines": 10,
+      "seconds": 14.51
+    },
+    {
+      "id": "native-relay",
+      "exit": 0,
+      "pass_lines": 25,
+      "seconds": 13.4
+    },
+    {
+      "id": "loopback-02",
+      "exit": 0,
+      "pass_lines": 25,
+      "seconds": 0.56
+    },
+    {
+      "id": "relay-policy",
+      "exit": 0,
+      "pass_lines": 36,
+      "seconds": 0.05
+    },
+    {
+      "id": "relay-rules",
+      "exit": 0,
+      "pass_lines": 40,
+      "seconds": 9.34
+    },
+    {
+      "id": "cli-options",
+      "exit": 0,
+      "pass_lines": 98,
+      "seconds": 35.19
+    },
+    {
+      "id": "native-window-96",
+      "exit": 0,
+      "pass_lines": 41,
+      "seconds": 7.88
+    },
+    {
+      "id": "native-window-120",
+      "exit": 0,
+      "pass_lines": 41,
+      "seconds": 7.56
+    },
+    {
+      "id": "native-window-144",
+      "exit": 0,
+      "pass_lines": 41,
+      "seconds": 7.82
+    },
+    {
+      "id": "native-window-192",
+      "exit": 0,
+      "pass_lines": 41,
+      "seconds": 8.25
+    },
+    {
+      "id": "web-api",
+      "exit": 0,
+      "pass_lines": 68,
+      "seconds": 2.19
+    },
+    {
+      "id": "launcher-paths",
+      "exit": 0,
+      "pass_lines": 0,
+      "seconds": 9.33
+    },
+    {
+      "id": "installer-input",
+      "exit": 0,
+      "pass_lines": 1,
+      "seconds": 29.98
+    },
+    {
+      "id": "ext-rules",
+      "exit": 0,
+      "pass_lines": 0,
+      "seconds": 0.25
+    },
+    {
+      "id": "web-mock",
+      "exit": 0,
+      "pass_lines": 8,
+      "seconds": 5.17
+    },
+    {
+      "id": "web-browser",
+      "exit": 0,
+      "pass_lines": 3,
+      "seconds": 2.07
+    },
+    {
+      "id": "ext-popup",
+      "exit": 0,
+      "pass_lines": 1,
+      "seconds": 2.66
+    },
+    {
+      "id": "ext-profile",
+      "exit": 0,
+      "pass_lines": 6,
+      "seconds": 4.81
+    }
+  ]
+}

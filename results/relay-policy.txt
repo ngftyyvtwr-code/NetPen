@@ -1,0 +1,68 @@
+[rules] 已加载 2 条进程规则、0 条域名规则（selftest）：
+  1) app.exe -> direct
+  2) [path] c:\program files\x y\tool.exe -> block
+PASS legacy rules parse unchanged
+[rules] 第 1 行：proxy 端口应为 1–65535 的整数
+PASS invalid proxy port rejected
+[rules] 第 2 行：未知指令，支持 @default、@ask-timeout、@template 和 @domain
+PASS unknown directive rejected
+[rules] 第 2 行：@domain 需要进程名、域名及 allow、deny、ask 或 direct
+PASS invalid domain pattern rejected
+[rules] 已加载 1 条进程规则、16 条域名规则（selftest）：
+  1) codex.exe -> proxy 1080
+[policy] 域名策略已启用：默认=deny，ask 超时=7 秒，域名规则=16 条
+  1) @template:codex codex.exe openai.com allow
+  2) @template:codex codex.exe *.openai.com allow
+  3) @template:codex codex.exe chatgpt.com allow
+  4) @template:codex codex.exe *.chatgpt.com allow
+  5) @template:codex codex.exe *.oaistatic.com allow
+  6) @template:codex codex.exe *.oaiusercontent.com allow
+  7) @template:codex codex.exe github.com allow
+  8) @template:codex codex.exe *.github.com allow
+  9) @template:codex codex.exe *.githubusercontent.com allow
+  10) @template:codex codex.exe registry.npmjs.org allow
+  11) @template:codex codex.exe *.npmjs.org allow
+  12) @template:codex codex.exe pypi.org allow
+  13) @template:codex codex.exe *.pypi.org allow
+  14) @template:codex codex.exe *.pythonhosted.org allow
+  15) @domain codex.exe *.custom.example allow
+  16) @domain codex.exe api.openai.com deny
+PASS directives parse and template expands
+PASS template allow matches subdomain case-insensitively
+PASS template allow matches apex
+PASS default deny unmatched host
+PASS default deny bare IP/ECH
+PASS explicit @domain allow
+PASS explicit @domain deny overrides template
+PASS template scoped to its process
+[rules] 已加载 1 条进程规则、1 条域名规则（selftest）：
+  1) [path] c:\测试 路径\app.exe -> proxy 8080
+[policy] 域名策略已启用：默认=deny，ask 超时=10 秒，域名规则=1 条
+  1) @domain * * allow
+PASS UTF-8 forward slash paths and decimal ports
+PASS Missing hosts and IP literals use @default before wildcard
+PASS Wildcard still matches a named host
+[rules] 第 1 行：proxy 端口应为 1–65535 的整数
+[rules] 第 2 行：@ask-timeout 需要 1–60 秒
+PASS Invalid reload preserves both rule tables
+PASS Reused parent PID born after child cannot supply a rule
+PASS Missing process time does not reject valid snapshots
+PASS Driver limit checked before any policy is published
+PASS Driver field overflow rejected, not truncated
+PASS Unicode paths use a lossless round trip
+PASS Long UTF-8 process name and 64-bit counter survive JSON serialization
+PASS child process inherits ancestor rule
+PASS explicit child rule wins over inherited rule
+PASS TLS SNI single record
+PASS TLS SNI split across TLS records
+PASS TLS SNI split across TCP segments
+PASS TLS without SNI is host-none (ECH)
+PASS HTTP Host split across TCP segments
+PASS audit JSONL fields
+PASS audit JSON escaping
+PASS DNS question parse lowercases qname
+PASS DNS NXDOMAIN response header/question
+PASS DNS SERVFAIL rcode
+PASS DNS truncated packet rejected
+PASS IOCP async bidirectional loopback
+SELFTEST 36 total, 0 failed

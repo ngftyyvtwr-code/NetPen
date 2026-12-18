@@ -1,0 +1,43 @@
+PASS Dedicated preview window
+PASS Text editor is hidden initially
+PASS Both visual groups are visible
+PASS Five proxy rows
+PASS Six block rows
+PASS Domain directives preserved outside the two application groups
+PASS Text view opens
+PASS Text roundtrip preserves original order and direct rule
+PASS Nine sample processes plus total
+PASS Port dialog prefills the current value
+PASS Port dialog rejects overflow
+PASS Change port on one row without affecting other ports
+PASS Undo port edit
+PASS Process filter and subtotal
+PASS Process filter survives a statistics refresh
+PASS Empty filter result does not show stale totals
+PASS Clearing filter restores the list
+PASS Install disabled in preview
+PASS Editor hidden on settings page
+PASS Both groups hidden on settings page
+PASS Refreshing cannot expose the process list over another view
+PASS Preview cannot change login or extension registration
+PASS Extension checkbox off in preview
+PASS Log page
+PASS Refreshing cannot expose the process list over another view
+PASS Pause log updates
+PASS Resume log updates
+PASS App picker populates
+PASS Refreshing cannot expose the process list over another view
+PASS App picker filters
+PASS Compact settings row clears the bottom status bar
+PASS Keyboard selects the filtered app
+PASS Keyboard confirmation opens rule feedback
+PASS Switching app policy preserves other rules
+PASS Row removed from proxy group
+PASS Row moved to blocked group
+PASS Dialog for abc.exe proxy 0
+规则未保存：第 1 行：proxy 端口应为 1–65535 的整数
+PASS First invalid physical line reported
+PASS Dialog for abc.exe proxy 1080
+预览规则校验通过，未写入磁盘。
+PASS Valid preview change stays in memory
+PASS Clean shutdown

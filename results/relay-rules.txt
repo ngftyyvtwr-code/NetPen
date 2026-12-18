@@ -1,0 +1,41 @@
+PASS all directives
+PASS quoted Chinese paths
+PASS quoted @ process
+PASS literal @ name
+PASS mixed directives
+PASS template claude
+PASS numeric boundaries
+PASS max label
+PASS no process
+PASS incorrect proxy suffix
+PASS signed proxy
+PASS quoted numeric port
+PASS missing separator
+PASS empty quoted app
+PASS embedded quote
+PASS quoted action
+PASS invalid timeout suffix
+PASS negative timeout
+PASS zero timeout
+PASS overflow timeout
+PASS unknown directive
+PASS bad template target
+PASS bad domain target
+PASS unknown template
+PASS trailing extra tokens
+PASS invalid template syntax
+PASS domain repeated dot
+PASS domain repeated final dot
+PASS misplaced wildcard
+PASS invalid wildcard
+PASS wildcard with dot
+PASS long label
+PASS overlong pattern
+PASS bad domain action
+PASS long unknown directive
+PASS non-UTF8
+PASS embedded NUL
+PASS bare CR
+PASS CRLF
+PASS non BMP
+SUMMARY: 40 offline rule file checks passed

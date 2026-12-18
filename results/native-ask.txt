@@ -1,0 +1,12 @@
+ask_tests.cpp
+PASS Ask confirmation server starts
+PASS Ask request is parsed and explicit YES returns ALLOW
+PASS Explicit NO returns DENY
+PASS Dialog timeout returns TIMEOUT
+PASS Malformed request is dropped without a reply
+PASS Out-of-range ask timeout is rejected
+PASS Untrusted client executable is disconnected without a reply
+PASS Unicode exe/host/rule survive the UTF-8 pipe protocol
+PASS Ask confirmation server restarts cleanly
+PASS Restarted server serves requests
+SUMMARY: 10 passed, 0 failed, 10 total

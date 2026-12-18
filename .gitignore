@@ -1,0 +1,17 @@
+# Build outputs
+/bin/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib.tmp
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local editor / IDE
+.vs/
+.vscode/
+.idea/

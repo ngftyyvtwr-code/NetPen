@@ -1,0 +1,177 @@
+[
+ [
+  "all directives",
+  "app.exe proxy 1080\n@default deny\n@ask-timeout 10\n@template codex codex.exe\n@domain app.exe *.example.org allow",
+  true
+ ],
+ [
+  "quoted Chinese paths",
+  "\"C:\\测试 目录\\程序.exe\" proxy 1\n@domain \"C:\\测试 目录\\程序.exe\" *.Example.COM. deny",
+  true
+ ],
+ [
+  "quoted @ process",
+  "\"@local.exe\" BLOCK\n@default ALLOW",
+  true
+ ],
+ [
+  "literal @ name",
+  "\"@domain\" direct\n@domain * * deny",
+  true
+ ],
+ [
+  "mixed directives",
+  "app.exe block\n@TEMPLATE Cursor \"C:/APP X/Editor.exe\"\n@ASK-TIMEOUT 60\n@domain * * ask",
+  true
+ ],
+ [
+  "template claude",
+  "app.exe block\n@template claude *",
+  true
+ ],
+ [
+  "numeric boundaries",
+  "app.exe proxy 65535\n@ask-timeout 01\n@domain * a-b_1.local direct",
+  true
+ ],
+ [
+  "max label",
+  "app.exe proxy 1\n@domain * aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example.org allow",
+  true
+ ],
+ [
+  "no process",
+  "@default allow\n# test\n",
+  false
+ ],
+ [
+  "incorrect proxy suffix",
+  "app.exe proxy 1080oops",
+  false
+ ],
+ [
+  "signed proxy",
+  "app.exe proxy +80",
+  false
+ ],
+ [
+  "quoted numeric port",
+  "app.exe proxy \"1080\"",
+  false
+ ],
+ [
+  "missing separator",
+  "\"a b.exe\"direct",
+  false
+ ],
+ [
+  "empty quoted app",
+  "\"    \" direct",
+  false
+ ],
+ [
+  "embedded quote",
+  "a\"b.exe direct",
+  false
+ ],
+ [
+  "quoted action",
+  "app.exe \"block\"",
+  false
+ ],
+ [
+  "invalid timeout suffix",
+  "a.exe block\n@ask-timeout 10ms",
+  false
+ ],
+ [
+  "negative timeout",
+  "a.exe block\n@ask-timeout -1",
+  false
+ ],
+ [
+  "zero timeout",
+  "a.exe block\n@ask-timeout 0",
+  false
+ ],
+ [
+  "overflow timeout",
+  "a.exe block\n@ask-timeout 61",
+  false
+ ],
+ [
+  "unknown directive",
+  "a.exe direct\n@invalid value",
+  false
+ ],
+ [
+  "bad template target",
+  "a.exe direct\n@template codex \"    \"",
+  false
+ ],
+ [
+  "bad domain target",
+  "a.exe block\n@domain \"  \" example.org deny",
+  false
+ ],
+ [
+  "unknown template",
+  "a.exe block\n@template custom demo.exe",
+  false
+ ],
+ [
+  "trailing extra tokens",
+  "a.exe direct\n@default deny allow",
+  false
+ ],
+ [
+  "invalid template syntax",
+  "a.exe direct\n@template \"codex\" demo.exe",
+  false
+ ],
+ [
+  "domain repeated dot",
+  "x.exe proxy 80\n@domain * www..example.org allow",
+  false
+ ],
+ [
+  "domain repeated final dot",
+  "x.exe proxy 80\n@domain * example.org.. allow",
+  false
+ ],
+ [
+  "misplaced wildcard",
+  "x.exe proxy 80\n@domain * bad*host allow",
+  false
+ ],
+ [
+  "invalid wildcard",
+  "x.exe proxy 80\n@domain * *. allow",
+  false
+ ],
+ [
+  "wildcard with dot",
+  "x.exe proxy 80\n@domain * *.. allow",
+  false
+ ],
+ [
+  "long label",
+  "x.exe proxy 80\n@domain * aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example.com allow",
+  false
+ ],
+ [
+  "overlong pattern",
+  "x.exe proxy 80\n@domain * aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa allow",
+  false
+ ],
+ [
+  "bad domain action",
+  "x.exe proxy 80\n@domain app.exe example.org maybe",
+  false
+ ],
+ [
+  "long unknown directive",
+  "x.exe direct\n@zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz allow",
+  false
+ ]
+]

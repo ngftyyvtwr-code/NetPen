@@ -1,0 +1,3 @@
+PASS 35 shared cases in the compiled page
+PASS all four policy directives saved, counted separately and reloaded intact
+PASS Edge + compiled offline console: initial load, log, disabled reload, invalid input, save, file content, reopen

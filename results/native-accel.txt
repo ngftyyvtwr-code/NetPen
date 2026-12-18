@@ -1,0 +1,29 @@
+accel_tests.cpp
+PASS  Top-level quoted mixed-port is parsed
+PASS  Top-level socks-port is parsed
+PASS  Nested proxy port is ignored; top-level port used
+PASS  Zero mixed-port treated as disabled
+PASS  Indented key ignored
+PASS  mixed-port preferred over socks-port/port
+PASS  socks-port used when mixed-port disabled
+PASS  camelCase mixedPort supported for Mihomo Party
+PASS  ZiYouMao shared_preferences mixed-port
+PASS  ZiYouMao shared_preferences socks-port
+PASS  v2rayN 7.x single Inbound object
+PASS  v2rayN array Inbound prefers mixed over socks/http
+PASS  HTTP-only v2rayN inbound is not treated as SOCKS5
+PASS  Legacy SocksPort fallback
+PASS  Tyty Base64+XOR config decodes
+PASS  Tyty mixed-port 9674 parsed from encrypted config
+PASS  Tyty nested proxy port ignored
+PASS  Plain YAML Tyty config also accepted
+PASS  Invalid Base64 rejected
+PASS  Catalog: 自由猫 7897
+PASS  Catalog: Tyty 9674
+PASS  Catalog: v2rayN 10808
+PASS  Catalog: mainstream accelerators present
+PASS  Selector exposes all 9 adapted accelerators
+PASS  Selector label shows name, port and running state
+PASS  Selector label shows stopped accelerator state
+PASS  Every selector option resolves to a valid local port (config or default fallback)
+SUMMARY: 27 passed, 0 failed, 27 total
