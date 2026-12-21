@@ -144,6 +144,7 @@ static void Layout(HWND hw,int,int) {
     ListView_SetColumnWidth(app,2,D(110));
     place(IDC_BTN_START,settings,a+24,151+z.serviceShift,112,36);place(IDC_BTN_STOP,settings,a+146,151+z.serviceShift,112,36);
     place(IDC_BTN_UNINSTALL,settings,a+fw-136,151+z.serviceShift,112,36);place(IDC_BTN_ZYM,settings,a+268,151+z.serviceShift,134,36);
+    place(IDC_BTN_NETFIX,settings,a+412,151+z.serviceShift,126,36);
     int field=(fw-218)/3;
     for(int i=0;i<3;++i)place(IDC_EDIT_SOCKS+i,settings,a+36+i*(field+12),297+z.formShift,field-24,22);
     place(IDC_BTN_INSTALL,settings,a+fw-156,290+z.formShift,132,36);
@@ -271,6 +272,7 @@ static void DrawButton(DRAWITEMSTRUCT &d) {
     }
     if(id==MODE_RULES){fg=indigo;bg=hover?tint:snow;border=edge;}
     else if(id==IDC_BTN_ACCEL) {fg=indigo;bg=hover?tint:snow;border=edge;}
+    else if(id==IDC_BTN_NETFIX) {fg=teal;bg=hover?mint:snow;border=edge;}
     else if(id==RULE_HELP) {fg=indigo;bg=hover?tint:snow;border=CLR_INVALID;}
     else if(nav||policy||id==FINDAPP) {
         bg=selected?tint:hover?RGB(243,245,254):snow;

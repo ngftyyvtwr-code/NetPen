@@ -11,6 +11,7 @@
 #include <shlobj.h>
 #include <objbase.h>
 #include <iphlpapi.h>
+#include <winhttp.h>
 #include <tlhelp32.h>
 #include <sddl.h>
 #include <string>
@@ -30,6 +31,7 @@
 #pragma comment(lib, "ole32.lib")
 #pragma comment(lib, "ws2_32.lib")
 #pragma comment(lib, "iphlpapi.lib")
+#pragma comment(lib, "winhttp.lib")
 #pragma comment(linker, "\"/manifestdependency:type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'\"")
 
 static const wchar_t* kPipeName = L"\\\\.\\pipe\\NetPenRelayCtl";
@@ -54,12 +56,14 @@ enum {
     IDC_CHK_AUTOSTART,
     IDC_CHK_AUTOEXT,
     IDC_BTN_ACCEL,
+    IDC_BTN_NETFIX,
     IDC_TAB = 201
 };
 #define WM_APP_REFRESH (WM_APP + 1)
 #define WM_APP_AUTO (WM_APP + 2)
 #define WM_APP_ZYM (WM_APP + 3)
 #define WM_APP_SEARCH (WM_APP + 4)
+#define WM_APP_NETFIX (WM_APP + 5)
 
 static HFONT g_font = NULL;
 static HFONT g_mono = NULL;
@@ -72,6 +76,7 @@ static std::wstring g_autoFilledSocks = L"127.0.0.1:7890";   // 上游输入框�
 static ULONGLONG g_autoBackoffUntil = 0;
 static ULONGLONG g_autoEnsureBackoffUntil = 0;   // 自动拉起/重启自由猫失败后的退避时间（避免每 4 秒重试一次）
 static volatile LONG g_zymBusy = 0;              // 自由猫启动/重启操作的互斥标记
+static volatile LONG g_netFixBusy = 0;           // 「修复网络」执行中的互斥标记
 static HIMAGELIST g_statsIcons = NULL;           // 进程统计列表的小图标列表
 static std::map<std::wstring, int> g_iconIndex;  // 小写 exe 名 -> 图标索引（缓存）
 
@@ -114,6 +119,7 @@ static std::string GetServiceState();
 static std::string GetServiceSocksArg();
 static bool ReadFileAll(const std::wstring& path, std::string* out);
 static bool StartServiceByName(std::string* msg);
+static bool StopServiceByName(std::string* msg);
 static bool InstallService(const std::string& socks, const std::string& user, const std::string& pass, std::string* msg);
 static void WriteExtensionProxyPolicy(const std::string& socks, bool force);
 static std::wstring GetCtlText(HWND hwnd, int id);
@@ -1276,6 +1282,8 @@ static bool DisableSystemProxy()
     }
     return true;
 }
+
+#include "../shared/NetFix.h"
 
 struct AutoResult {
     std::wstring note;
@@ -3212,6 +3220,7 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         mkBtn(IDC_BTN_ZYM, L"启动加速器");
         mkBtn(IDC_BTN_INSTALL, L"安装 / 更新服务");
         mkBtn(IDC_BTN_ACCEL, L"选择加速器 ▼");
+        mkBtn(IDC_BTN_NETFIX, L"修复网络");
         mkBtn(IDC_BTN_SAVE,g_preview?L"预览保存":L"保存并应用");
         mkBtn(REREAD,g_preview?L"还原编辑":L"重新读取");
         mkBtn(LOGPAUSE,L"暂停刷新");
@@ -3240,10 +3249,10 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         check(IDC_CHK_AUTOEXT,L"自动注册浏览器扩展（Edge / Chrome）");
         if(!g_preview && IsExtensionAutoInstallEnabled())CheckDlgButton(hwnd,IDC_CHK_AUTOEXT,BST_CHECKED);
         if(g_preview || !g_admin) {
-            for(int id:{(int)IDC_BTN_START,(int)IDC_BTN_STOP,(int)IDC_BTN_INSTALL,(int)IDC_BTN_UNINSTALL,(int)AUTOSVC})
+            for(int id:{(int)IDC_BTN_START,(int)IDC_BTN_STOP,(int)IDC_BTN_INSTALL,(int)IDC_BTN_UNINSTALL,(int)AUTOSVC,(int)IDC_BTN_NETFIX})
                 EnableWindow(GetDlgItem(hwnd,id),FALSE);
         }
-        if(g_preview)for(int id:{IDC_BTN_ZYM,IDC_BTN_ACCEL,IDC_CHK_AUTOKILLPROXY,IDC_BTN_RELOAD,IDC_CHK_AUTOSTART,IDC_CHK_AUTOEXT})EnableWindow(GetDlgItem(hwnd,id),FALSE);
+        if(g_preview)for(int id:{IDC_BTN_ZYM,IDC_BTN_ACCEL,IDC_BTN_NETFIX,IDC_CHK_AUTOKILLPROXY,IDC_BTN_RELOAD,IDC_CHK_AUTOSTART,IDC_CHK_AUTOEXT})EnableWindow(GetDlgItem(hwnd,id),FALSE);
 
         HWND lv = CreateWindowExW(0, WC_LISTVIEWW, L"",
                                   WS_CHILD | WS_VISIBLE | LVS_REPORT | LVS_OWNERDRAWFIXED | WS_TABSTOP | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | LVS_SHAREIMAGELISTS,
@@ -3370,6 +3379,16 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             delete p;
         }
         RefreshNow(hwnd);
+        return 0;
+    }
+    case WM_APP_NETFIX: {
+        std::wstring* p = (std::wstring*)lp;
+        if (p) {
+            if (!p->empty()) g_autoNote = *p;
+            delete p;
+        }
+        RefreshNow(hwnd);
+        if (!g_autoNote.empty()) MessageBoxW(hwnd, g_autoNote.c_str(), L"修复网络", MB_OK | MB_ICONINFORMATION);
         return 0;
     }
     case WM_APP_SEARCH: {
@@ -3610,6 +3629,20 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
                 EnsureAnyAccelerator(L"", -1, &note);
                 g_autoEnsureBackoffUntil = 0;
                 PostMessageW(hwnd, WM_APP_ZYM, 0, (LPARAM)new std::wstring(note));
+            }).detach();
+            return 0;
+        }
+        case IDC_BTN_NETFIX: {
+            // 手动「修复网络」：临时停止服务 → 重新获取 DHCP 租约 → 恢复服务 → 探测认证页
+            if (InterlockedCompareExchange(&g_netFixBusy, 1, 0) != 0) return 0;
+            g_autoNote = L"正在修复网络：临时停止服务并重新获取 IP，请稍候…";
+            InvalidateRect(hwnd, NULL, FALSE);
+            std::thread([hwnd]() {
+                std::wstring note, portal;
+                netfix::Run(&note, &portal);
+                if (!portal.empty()) ShellExecuteW(NULL, L"open", portal.c_str(), NULL, NULL, SW_SHOWNORMAL);
+                InterlockedExchange(&g_netFixBusy, 0);
+                PostMessageW(hwnd, WM_APP_NETFIX, 0, (LPARAM)new std::wstring(note));
             }).detach();
             return 0;
         }

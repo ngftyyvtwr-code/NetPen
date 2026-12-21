@@ -33,7 +33,7 @@ if /i "%~1"=="relay" goto relay
 if /i "%~1"=="web" goto web
 if /i "%~1"=="test" goto test
 rc /nologo /fobin\app.res desktop\app.rc || exit /b 1
-cl %FLAGS% "/d1trimfile:%CD%" "/pathmap:%CD%=." desktop\NetPenApp.cpp bin\app.res /Fobin\NetPenApp.obj /Febin\NetPenApp.exe /link /Brepro /MANIFEST:EMBED /SUBSYSTEM:WINDOWS /ENTRY:wWinMainCRTStartup comctl32.lib advapi32.lib user32.lib gdi32.lib shell32.lib || exit /b 1
+cl %FLAGS% "/d1trimfile:%CD%" "/pathmap:%CD%=." desktop\NetPenApp.cpp bin\app.res /Fobin\NetPenApp.obj /Febin\NetPenApp.exe /link /Brepro /MANIFEST:EMBED /SUBSYSTEM:WINDOWS /ENTRY:wWinMainCRTStartup comctl32.lib advapi32.lib user32.lib gdi32.lib shell32.lib winhttp.lib || exit /b 1
 if /i "%~1"=="app" exit /b 0
 :web
 rc /nologo /dNETPEN_WEB /fobin\web.res shared\version.rc || exit /b 1

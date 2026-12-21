@@ -252,6 +252,7 @@ static bool UninstallService(std::string* msg)
 
 #include "../shared/Validation.h"
 #include "../shared/RuleFile.h"
+#include "../shared/NetFix.h"
 
 static bool InstallService(const std::string& socks, const std::string& user, const std::string& pass, std::string* msg)
 {
@@ -564,6 +565,15 @@ static void HandleClient(SOCKET c)
         std::string msg;
         bool ok = StopServiceByName(&msg);
         SendJson(c, 200, std::string("{\"ok\": ") + (ok ? "true" : "false") + ", \"message\": \"" + JsonEsc(msg) + "\", \"error\": \"" + JsonEsc(ok ? "" : msg) + "\"}");
+    } else if (path == "/api/service/netfix" && method == "POST") {
+        // 修复网络：临时停服务 → ipconfig /release + /renew → 恢复服务 → 探测认证页
+        std::wstring note, portal;
+        bool ok = netfix::Run(&note, &portal);
+        const std::string text = WideToUtf8(note);
+        if (!portal.empty()) ShellExecuteW(NULL, L"open", portal.c_str(), NULL, NULL, SW_SHOWNORMAL);
+        std::string j = std::string("{\"ok\": ") + (ok ? "true" : "false") + ", \"message\": \"" + JsonEsc(text) + "\", \"error\": \"" + JsonEsc(ok ? "" : text) + "\"";
+        if (!portal.empty()) j += ", \"portal\": \"" + JsonEsc(WideToUtf8(portal)) + "\"";
+        SendJson(c, 200, j + "}");
     } else if (path == "/api/service/uninstall" && method == "POST") {
         std::string msg;
         bool ok = UninstallService(&msg);

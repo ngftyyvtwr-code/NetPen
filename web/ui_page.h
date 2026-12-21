@@ -211,7 +211,8 @@ game.exe block</code>
   <div class="head"><h2 id="service-title">服务管理</h2><span class="grow"></span><button aria-label="关闭" class="plain" onclick="this.closest('dialog').close()"><svg><use href="#close"/></svg></button></div>
   <h3>NetPenRelay</h3>
   <p class="note">服务模式需要桌面端 NetPenApp 在线。启动或更新服务需要管理员权限。</p>
-  <div class="row"><button id="start">启动服务</button><button id="stop">停止服务</button><span class="grow"></span><button class="danger" id="uninstall">卸载服务</button></div>
+  <div class="row"><button id="start">启动服务</button><button id="stop">停止服务</button><button id="netfix" title="临时停止服务并重新获取 DHCP 地址；被网关重定向时打开认证页">修复网络</button><span class="grow"></span><button class="danger" id="uninstall">卸载服务</button></div>
+  <p class="note">「修复网络」用于连上 Wi‑Fi 后拿不到 IPv4（169.254.x）、认证页不弹出的情况：会临时停止服务、重新获取 DHCP 地址，并在检测到认证页时自动打开。</p>
   <hr>
   <h3>安装或更新服务</h3>
   <p class="note">提交时将覆盖现有配置，并设为开机启动。已运行的服务需手动重启后才能使用新配置。</p>
@@ -235,9 +236,9 @@ function toast(s,cls='good'){
   n.textContent=s; n.className=cls; n.hidden=false;
   clearTimeout(timer); timer=setTimeout(()=>n.hidden=true,5000);
 }
-async function api(path,body,revision){
+async function api(path,body,revision,wait){
   const ctrl=new AbortController();
-  const timeout=setTimeout(()=>ctrl.abort(),body===undefined?9000:25000);
+  const timeout=setTimeout(()=>ctrl.abort(),wait||(body===undefined?9000:25000));
   try{
     const headers=revision?{'X-NetPen-Revision':revision}:{};
     const r=await fetch('/api/'+path,{cache:'no-store',signal:ctrl.signal,headers,method:body===undefined?'GET':'POST',body});
@@ -262,6 +263,7 @@ function states(){
   $('start').disabled=locked||state!=='Stopped';
   $('stop').disabled=locked||!['Running','Paused'].includes(state);
   $('uninstall').disabled=locked||state==='NotInstalled';
+  $('netfix').disabled=locked;
   $('apply').disabled=locked;
 }
 const guard=fn=>{
@@ -403,7 +405,7 @@ async function service(action,data=''){
   const asks={uninstall:'将停止并卸载 NetPenRelay 服务，规则文件会保留。确定继续？',stop:'停止服务会中断当前转发，确定继续？',install:'将注册自动启动服务并写入当前配置，确定继续？'};
   if(asks[action]&&!confirm(asks[action]))return;
   changing=true;states();mark('service-msg','正在处理…');
-  const r=await api('service/'+action,data);
+  const r=await api('service/'+action,data,undefined,action==='netfix'?80000:undefined);
   const text=r.message||r.error||(r.ok?'操作已完成':'未能完成操作');
   mark('service-msg',text,r.ok?'good':'bad');
   if(!$('service').open)toast(text,r.ok?'good':'bad');
@@ -415,7 +417,7 @@ async function service(action,data=''){
   changing=false;states();
   setTimeout(refreshStatus,1200);
 }
-for(const a of ['start','stop','uninstall'])$(a).onclick=()=>service(a);
+for(const a of ['start','stop','uninstall','netfix'])$(a).onclick=()=>service(a);
 $('install').onsubmit=e=>{
   e.preventDefault();
   const socks=$('socks').value.trim(),user=$('user').value.trim(),pass=$('pass').value;

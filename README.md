@@ -1,6 +1,6 @@
-# NetPen 1.3.4 · 方案 v1 用户态优化版（Windows x64）
+# NetPen 1.3.5 · 方案 v1 用户态优化版（Windows x64）
 
-本版在 1.3.3 基础上，在桌面端“服务设置 → 上游代理”右上角新增「选择加速器 ▼」菜单：可直接点选已适配的本机加速器（含自动检测选项），自动填入对应 `127.0.0.1:<端口>` 并显示运行状态，再点「安装 / 更新服务」生效；其余功能与 1.3.3 一致。未优化原版 1.2-unoptimized 与 1.3、1.3.1、1.3.2、1.3.3 等历史版本均已保留，可随时回退。
+本版在 1.3.4 基础上修复了「连上 Wi‑Fi 后拿不到 IPv4（169.254.x）、校园网/强制门户认证页不弹出」的问题，并在桌面端「服务设置」与网页控制台新增「修复网络」按钮；其余功能与 1.3.4 一致。旧版本目录与对应 ZIP 完整保留，可随时回退。
 
 NetPenCtl、NetPenTray、WinDivert 2.2.2-A 与旧驱动沿用原组件，未重新编译或重签驱动；浏览器扩展已更新为 1.1.3（新增 `nativeMessaging` 权限）并用原签名密钥重新打包（扩展 ID 不变）。驱动源码目录中的协议 v2（WFP 重定向 / 内核进程树 / UDP 53）不在本发布二进制内，发布运行时继续使用默认 `--rules` 用户态模式。
 
@@ -8,9 +8,9 @@ NetPenCtl、NetPenTray、WinDivert 2.2.2-A 与旧驱动沿用原组件，未重�
 
 | 位置 | 内容 |
 | --- | --- |
-| `NetPenApp.exe` | 原生 Win32 控制台（1.3.4）：规则编辑/分组、加速器适配与上游点选菜单、开机自启动、扩展注册与上游同步、本地消息桥接、ask 确认弹窗 |
-| `NetPenUI.exe` | 本地网页控制台 + 编译进 EXE 的 HTML/CSS/JS（1.3.4） |
-| `NetPenRelay.exe` | 转发后端（1.3.4）：进程树、域名策略、SNI 嗅探、审计、物理网卡直连、IOCP 数据面、ask 客户端 |
+| `NetPenApp.exe` | 原生 Win32 控制台（1.3.5）：规则编辑/分组、加速器适配与上游点选菜单、「修复网络」按钮、开机自启动、扩展注册与上游同步、本地消息桥接、ask 确认弹窗 |
+| `NetPenUI.exe` | 本地网页控制台 + 编译进 EXE 的 HTML/CSS/JS（1.3.5，服务设置页含「修复网络」） |
+| `NetPenRelay.exe` | 转发后端（1.3.5）：进程树、域名策略、SNI 嗅探、审计、物理网卡直连、IOCP 数据面、ask 客户端；抓包过滤排除 DHCP/DHCPv6 |
 | `NetPenCtl.exe` / `NetPenTray.exe` | 沿用原版的服务控制与托盘组件 |
 | `extension\` | Chrome / Edge Manifest V3 扩展（源文件 + `NetPen-SiteSplit.crx`，1.1.3，内置 61 条站点规则，自动连接本地软件） |
 | `scripts\` | 安装/卸载服务、驱动启用、托盘自启动脚本 |
@@ -27,6 +27,18 @@ NetPenCtl、NetPenTray、WinDivert 2.2.2-A 与旧驱动沿用原组件，未重�
 - 你可以自由使用、修改、分发本项目和衍生作品，但需保留 `LICENSE`、`NOTICE` 及版权声明，修改过的文件需注明变更；Apache-2.0 同时包含明确的专利授权条款。
 - Apache-2.0 不授予使用 NetPen 名称、图标或商标来冒充官方版本的权利（许可证第 6 条）；分发修改版时请更换名称与图标，避免与官方发布混淆。
 - 随包分发的 **WinDivert 2.2.2** 不受 Apache-2.0 重新许可，仍按其自带的 LGPLv3 / GPLv2 双许可提供，详见 `THIRD_PARTY_NOTICES.md` 与 `licenses/WinDivert-LICENSE.txt`（源码包为 `third_party/WinDivert/LICENSE`）。
+
+## 1.3.5 相对 1.3.4 的改动
+
+### 修复中继吞掉 DHCP、连上 Wi‑Fi 后拿不到地址与认证页不弹
+
+- **根因**：NetPenRelay 的用户态 WinDivert 抓包过滤器（`outbound and !loopback and (tcp or udp)`）会把 DHCP 广播/单播也收进来再回注，导致 `ipconfig /renew` 超时、网卡停在 `169.254.x`、没有 IPv4 默认网关；Windows 的联网探测（NCSI）走不出去，强制门户认证页也就不会弹出。
+- **过滤器排除 DHCP/DHCPv6**：抓包过滤器改为排除 UDP 67/68/546/547 端口，`ProcessOutPacket` 对命中 DHCP 端口的报文也会直接放行，不参与分流与回注。修复后服务运行中 `ipconfig /renew` 正常拿到地址。
+- **新增「修复网络」按钮**：桌面端「服务设置 → 服务管理」卡片与网页控制台服务管理对话框均有该按钮：
+  - 网卡已有有效 IPv4 与网关时：不重置 DHCP（避免打断已认证的会话），只探测认证页并提示结果；
+  - 网卡异常（169.254.x / 无地址 / 无网关）时：临时停止 NetPenRelay → 只对异常网卡执行 release/renew → 自动重启服务 → 探测是否需要网页认证，并弹窗说明修复结果；
+  - 检测到强制门户时自动打开认证页：会对 302 的跳转地址做校验，排除 `msftconnecttest.com`、`msn.com` 等微软系域名（避免点到后跳到 msn），无法直接识别登录页时改为打开普通 http 地址触发网关劫持。
+- 桌面单测新增认证页地址判定用例（共 39 项），网页 API 离线测试 69 项。
 
 ## 1.3.4 相对 1.3.3 的改动
 
@@ -125,9 +137,9 @@ codex.exe proxy 1080
 
 ## 升级与回退
 
-1. 退出旧桌面端；用管理员 PowerShell 进入解压目录的 `scripts` 运行 `.\install-service.ps1`（或直接运行桌面端“安装/更新服务”），把服务 `ImagePath` 指向同目录的 `NetPenRelay.exe`，再启动 `start-app.cmd`。保持“自动注册浏览器扩展（Edge / Chrome）”开启并重启桌面端一次，会保留扩展 1.1.3 与 `com.netpen.bridge` 本地桥接；彻底关闭并重启浏览器后生效。
-2. 回退到上一版：使用上一版目录中的 `scripts\install-service.ps1` 和 `start-app.cmd` 重新安装并启动。
-3. 回退到更早版本：使用对应历史版本目录或 ZIP 中的 `scripts\install-service.ps1` 和 `start-app.cmd`。
+1. 退出旧桌面端；用管理员 PowerShell 进入 `outputs\NetPen-1.3.4\scripts` 运行 `.\install-service.ps1`（或直接运行桌面端“安装/更新服务”），把服务 `ImagePath` 指向 `outputs\NetPen-1.3.4\NetPenRelay.exe`，再启动 `start-app.cmd`。保持“自动注册浏览器扩展（Edge / Chrome）”开启并重启桌面端一次，会保留扩展 1.1.3 与 `com.netpen.bridge` 本地桥接；彻底关闭并重启浏览器后生效。
+2. 回退到上一版：重新运行 `outputs\NetPen-1.3.3\scripts\install-service.ps1` 并用 `outputs\NetPen-1.3.3\start-app.cmd` 启动。
+3. 回退到更早版本：使用 `outputs\NetPen-1.3.2`、`outputs\NetPen-1.3.1`、`outputs\NetPen-1.3` 或 `outputs\NetPen-1.2-unoptimized` 目录/对应 ZIP。
 
 ## 固定文件 SHA-256（本次构建）
 

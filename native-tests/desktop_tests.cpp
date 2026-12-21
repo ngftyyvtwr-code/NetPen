@@ -117,6 +117,18 @@ namespace test {
             check(shown.find(item.second) != std::wstring::npos, label.c_str(), WideToUtf8(shown));
         }
     }
+
+    void portalUrl() {
+        check(netfix::LooksLikePortalUrl(L"https://10.0.5.112/index_1.html?wlanuserip=1.2.3.4&wlanacname=NH-ME60"),
+              "Portal URL: campus login page accepted");
+        check(netfix::LooksLikePortalUrl(L"http://1.1.1.1/login.html"), "Portal URL: plain http IP page accepted");
+        check(netfix::LooksLikePortalUrl(L"http://wlan.portal.edu.cn:8080/eportal/index.jsp"), "Portal URL: host with port accepted");
+        check(!netfix::LooksLikePortalUrl(L"http://www.msftconnecttest.com/redirect"),
+              "Portal URL: msftconnecttest redirect rejected (would land on msn)");
+        check(!netfix::LooksLikePortalUrl(L"https://www.msn.cn/zh-cn"), "Portal URL: msn rejected");
+        check(!netfix::LooksLikePortalUrl(L"https://go.microsoft.com/fwlink/?LinkID=219472"), "Portal URL: microsoft/go redirect rejected");
+        check(!netfix::LooksLikePortalUrl(L"javascript:alert(1)"), "Portal URL: non-http scheme rejected");
+    }
 }
 
 int main() {
@@ -124,6 +136,7 @@ int main() {
     test::validation();
     test::logs();
     test::units();
+    test::portalUrl();
     printf("SUMMARY: %d passed, %d failed, %d total\n", test::checks-test::failures, test::failures, test::checks);
     return test::failures ? 1 : 0;
 }

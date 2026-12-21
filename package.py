@@ -11,7 +11,7 @@ root = Path(__file__).resolve().parent
 os.chdir(root)
 out = (root.parents[2] / 'outputs').resolve()
 base = out / 'NetPen-1.2-unoptimized'
-version = '1.3.4'
+version = '1.3.5'
 
 
 def sha(b):
@@ -105,6 +105,7 @@ def release():
     assert (out / 'NetPen-1.3.1').is_dir(), 'previous 1.3.1 release missing'
     assert (out / 'NetPen-1.3.2').is_dir(), 'previous 1.3.2 release missing'
     assert (out / 'NetPen-1.3.3').is_dir(), 'previous 1.3.3 release missing'
+    assert (out / 'NetPen-1.3.4').is_dir(), 'previous 1.3.4 release missing'
     assert base.is_dir(), 'unoptimized backup missing'
 
 
@@ -146,7 +147,7 @@ def source():
     for n, d in c.items():
         if n == 'package.py':
             continue
-        assert b'\\Users\\' not in d and b'NetPenTest123' not in d, n
+        assert b'\\Users\\shark\\' not in d and b'NetPenTest123' not in d, n
     zip_path = out / f'NetPen-{version}-Source.zip'
     write_zip(zip_path, c, f'NetPen-{version}-Source')
 

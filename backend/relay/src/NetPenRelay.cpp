@@ -2,7 +2,7 @@
 //
 // 组成：
 //  1) 两个 WinDivert NETWORK 层句柄（不同优先级，保证注入能被下一级句柄看到）：
-//       out  (priority 100)：outbound & !loopback & (tcp or udp)
+//       out  (priority 100)：outbound & !loopback & (tcp or UDP，但排除 DHCP/DHCPv6 端口)
 //       loop (priority   0)：loopback & tcp
 //  2) 对 out 句柄收到的 TCP 包做策略判定：
 //       - 先用 GetExtendedTcpTable 按五元组拿 PID，再 IOCTL_LOOKUP_PROCESS(pid) 问驱动；
@@ -16,6 +16,8 @@
 //  4) 每个出现过的 proxyPort 懒启动一个监听线程（AF_INET6 双栈）：
 //     accept → 查映射得到原始目的 → 连上游 SOCKS5 → SOCKS5 CONNECT → 双向中继。
 //  5) UDP：只做泄漏防护——命中 Proxy/Block 策略的进程的 UDP 包直接丢弃（不做转发）。
+//     例外：DHCP/DHCPv6（UDP 67/68/546/547）是链路协商报文，不进抓包队列、不参与策略判断。
+//     否则网卡拿不到 IPv4 租约（停在 169.254.x、没有默认网关），Windows 不会弹认证页。
 //
 // 需要管理员权限（\\.\NetPen 的 SDDL 限制 + WinDivert 驱动加载）。
 // 纯用户态策略表模式（不依赖 NetPen 驱动，规则写在本地文件里）：
@@ -2836,6 +2838,14 @@ struct PktInfo {
     PWINDIVERT_UDPHDR udp = NULL;
 };
 
+// DHCP / DHCPv6 端口：67/68（v4，服务器/客户端）、546/547（v6，客户端/服务器）。
+// 这些包是链路协商用的（常见源 0.0.0.0、目的 255.255.255.255 或 fe80:: 组播），
+// 必须原样放行；被 WinDivert 收走再回注会丢掉租约，导致认证页不弹。
+static bool IsDhcpUdpPort(UINT16 port)
+{
+    return port == 67 || port == 68 || port == 546 || port == 547;
+}
+
 static bool ParsePkt(void* pkt, UINT len, PktInfo* pi)
 {
     PWINDIVERT_IPHDR ip = NULL;
@@ -2955,6 +2965,11 @@ static void ProcessOutPacket(UINT8* pkt, UINT len, WINDIVERT_ADDRESS addr)
     }
 
     if (pi.udp) {
+        // 双保险：即使上层 filter 被改动，DHCP/DHCPv6 也一律原样回注，不做进程归属判断。
+        if (IsDhcpUdpPort(pi.srcPort) || IsDhcpUdpPort(pi.dstPort)) {
+            Inject(g_handleOut, pkt, len, &addr);
+            return;
+        }
         FlowDecision du = DecideUdp(pi.isV6 ? 1 : 0, pi.src, pi.srcPort);
         if (du.action != NetPenActionDirect) {
             g_statUdpDrop++;   // 不做 UDP 转发，只防泄漏
@@ -3178,8 +3193,14 @@ static int RunRelay()
     }
 
     // 两个句柄必须用不同优先级：out 注入的包才能被下一级 loop 句柄看到（WinDivert 按优先级链式分流）。
-    g_handleOut = WinDivertOpen("outbound and !loopback and (tcp or udp)",
-                                WINDIVERT_LAYER_NETWORK, 100, 0);
+    // 抓包范围排除 DHCP/DHCPv6（68<->67、546<->547）：这类广播/组播是链路协商，不参与进程分流；
+    // 收走再回注会让 Windows 拿不到 IPv4 地址，表现为 169.254.x、没有默认网关、认证页不弹。
+    g_handleOut = WinDivertOpen(
+        "outbound and !loopback and (tcp or (udp and udp.SrcPort != 68 and udp.DstPort != 67"
+        " and udp.SrcPort != 67 and udp.DstPort != 68"
+        " and udp.SrcPort != 546 and udp.DstPort != 547"
+        " and udp.SrcPort != 547 and udp.DstPort != 546))",
+        WINDIVERT_LAYER_NETWORK, 100, 0);
     if (g_handleOut == INVALID_HANDLE_VALUE) {
         printf("WinDivertOpen(out) failed: %lu（是否以管理员运行？WinDivert.dll/WinDivert64.sys 是否在 exe 同目录？）\n",
                GetLastError());
