@@ -15,3 +15,10 @@ __pycache__/
 .vs/
 .vscode/
 .idea/
+
+# Mobile build outputs / signing
+/mobile/android-app/build/
+/mobile/android-app/*.apk
+/mobile/android-app/*.keystore
+/mobile/bridge/build/
+/mobile/bridge/bin/

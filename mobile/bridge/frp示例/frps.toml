@@ -1,0 +1,13 @@
+# frp 服务端配置（放在有公网 IP 的云服务器上，frp v0.52+）
+# 1) 把 auth.token 换成一串 32 位以上的随机字符串（两端口令必须一致）
+# 2) 云服务器安全组 / 防火墙放行入站 TCP：7000、8788、8789
+#    不要放行 8787（NetPen 控制台）和 8790（局域网发现）
+# 3) 启动：./frps -c frps.toml     长期运行：systemctl enable --now frps
+
+bindPort = 7000
+
+auth.method = "token"
+auth.token = "请换成一串 32 位以上的随机字符串"
+
+# 只允许 TLS 连接（frpc 端需 transport.tls.enable = true）
+transport.tls.force = true

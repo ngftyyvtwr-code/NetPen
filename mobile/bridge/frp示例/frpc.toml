@@ -1,0 +1,29 @@
+# frp 客户端配置（放在运行 NetPen 手机桥接的 Windows 电脑上，frp v0.52+）
+# 1) serverAddr 改成你的云服务器公网 IP（或域名）
+# 2) auth.token 与 frps.toml 保持一致
+# 3) remotePort 必须与 localPort 相同（8788、8789）——手机只填地址+8788，中继端口按电脑上报的 8789 自动使用
+# 4) 启动：frpc.exe -c frpc.toml
+#    无需在路由器/电脑防火墙做任何入站放行（frpc 主动外连，再回连本机 127.0.0.1）
+
+serverAddr = "1.2.3.4"
+serverPort = 7000
+
+auth.method = "token"
+auth.token = "请换成一串 32 位以上的随机字符串"
+
+transport.tls.enable = true
+loginFailExit = false
+
+[[proxies]]
+name = "netpen-mobile-http"      # 配对 / 远程管理
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8788
+remotePort = 8788
+
+[[proxies]]
+name = "netpen-mobile-relay"     # SOCKS5 中继（桥接已强制账号密码认证）
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8789
+remotePort = 8789

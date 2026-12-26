@@ -20,6 +20,10 @@ NetPenCtl、NetPenTray、WinDivert 2.2.2-A 与旧驱动沿用原组件，未重�
 
 源码包另含 `desktop\`、`web\`、`shared\`、`backend\`、`extension\`、`launchers\`、`third_party\WinDivert\`、`native-tests\`、`web-tests\`、`web-api-tests\`、`ext-tests\`、`launcher-tests\`、`results\`、`build.cmd`、`run_checks.py`、`package.py`。
 
+## 手机版（Android）· `mobile/`
+
+`mobile/` 是 NetPen 的安卓配套版（不修改、不替换桌面端）：Windows 电脑端桥接（`mobile\bridge\`，HTTP 8788 配对/远程管理、TCP 8789 强制账号密码认证的 SOCKS5 中继、UDP 8790 局域网发现）+ 纯 Java 安卓 App（`mobile\android-app\`，`VpnService` + 自研 tun2socks 按应用/域名分流、远程管理电脑 NetPen、公网地址自动识别与自动漫游），并为「随身智能体 PocketAgent」提供本机插件接口（`127.0.0.1:8799`）与 `netpen_*` 插件源码。使用说明、构建方式与安全说明见 [`mobile/README.md`](mobile/README.md)。
+
 ## 许可证
 
 本项目以 **Apache License 2.0** 发布，版权归 NetPen Contributors 所有，完整条款见根目录 `LICENSE`，版权与归属声明见 `NOTICE`。
